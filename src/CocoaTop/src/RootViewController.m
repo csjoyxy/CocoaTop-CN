@@ -142,6 +142,7 @@
 		@"ShortenPaths" : @YES,
 		@"SortColumn" : @1,         @"SortDescending" : @NO,		// Main page (sort by pid)
 		@"FilterColumn" : @0,
+		@"TapHeaderToChangeFilter" : @NO,
 		@"ProcInfoMode" : @0,
 		@"Mode0SortColumn" : @1001, @"Mode0SortDescending" : @NO,	// Summary (by initial column order)
 		@"Mode1SortColumn" : @2000, @"Mode1SortDescending" : @NO,	// Threads (by thread id)
@@ -163,7 +164,10 @@
 
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
 {
-	searchBar.placeholder = [NSString stringWithFormat:@"按 %@ 过滤 <轻点其他列>", filterColumn.fullname.lowercaseString];
+	if ([CocoaTopUserDefaults() boolForKey:@"TapHeaderToChangeFilter"])
+		searchBar.placeholder = [NSString stringWithFormat:@"按 %@ 过滤 <轻点其他列>", filterColumn.fullname.lowercaseString];
+	else
+		searchBar.placeholder = [NSString stringWithFormat:@"按 %@ 过滤", filterColumn.fullname.lowercaseString];
 }
 
 - (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
@@ -299,7 +303,7 @@
 			loc.x -= col.width;
 			continue;
 		}
-		if (filter.isFirstResponder && !filter.text.length) {
+		if ([CocoaTopUserDefaults() boolForKey:@"TapHeaderToChangeFilter"] && filter.isFirstResponder && !filter.text.length) {
 			// Change filtering column
 			filterColumn = col;
 			[CocoaTopUserDefaults() setInteger:col.tag forKey:@"FilterColumn"];

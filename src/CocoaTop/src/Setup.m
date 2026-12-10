@@ -123,6 +123,7 @@
 		[OptionItem withAccessory:[UISwitch class] key:@"FullWidthCommandLine" label:@"全宽命令行" chooseFrom:nil],
 		[OptionItem withAccessory:[UISwitch class] key:@"ShortenPaths" label:@"显示简短（软链接）路径" chooseFrom:nil],
 		[OptionItem withAccessory:[UISwitch class] key:@"AutoJumpNewProcess" label:@"自动滚动到新建/已终止进程" chooseFrom:nil],
+		[OptionItem withAccessory:[UISwitch class] key:@"TapHeaderToChangeFilter" label:@"搜索时点列头切换过滤列" chooseFrom:nil],
 		[OptionItem withAccessory:[UISwitch class] key:@"ShowHeader" label:@"显示列排序表头" chooseFrom:nil],
 		[OptionItem withAccessory:[UISwitch class] key:@"ShowFooter" label:@"显示列总计（页脚）" chooseFrom:nil],
 		[OptionItem withAccessory:[UISwitch class] key:@"ColorDiffs" label:@"高亮变动数值" chooseFrom:nil],
