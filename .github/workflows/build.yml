@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - "l10n/**"
+      - "feature/**"
   workflow_dispatch:
 
 jobs:
