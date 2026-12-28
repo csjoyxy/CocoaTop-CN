@@ -10,7 +10,7 @@
 #import "ProcArray.h"
 #import "AppDelegate.h"
 #import "RootHelperManager.h"
-#import "LaunchDaemonProbe.h"
+#import "LaunchDaemonsViewController.h"
 
 #define NTSTAT_PREQUERY_INTERVAL	0.1
 
@@ -41,7 +41,7 @@
 	switch (item) {
 	case 0: view = [[SetupViewController alloc] initWithStyle:UITableViewStyleGrouped]; break;
 	case 1: view = [[SetupColsViewController alloc] initWithStyle:UITableViewStyleGrouped]; break;
-	case 2: [LaunchDaemonProbe runAndPresentFromViewController:self]; return;
+	case 2: view = [[LaunchDaemonsViewController alloc] initWithStyle:UITableViewStylePlain]; break;
 	case 3: view = [[HtmlViewController alloc] initWithURL:@"guide" title:@"快速指南"]; break;
 	case 4: view = [[HtmlViewController alloc] initWithURL:@"story" title:@"开发故事"]; break;
 	}
@@ -94,7 +94,7 @@
 	[super viewDidLoad];
 	[UIApplication sharedApplication].statusBarStyle = UIStatusBarStyleDefault;
 	bool isPhone = UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone;
-	[self popupMenuWithItems:@[@"设置", @"列管理", @"守护进程探针", @"快速指南", @"关于"] selected:-1 aligned:UIControlContentHorizontalAlignmentLeft];
+	[self popupMenuWithItems:@[@"设置", @"列管理", @"守护进程", @"快速指南", @"关于"] selected:-1 aligned:UIControlContentHorizontalAlignmentLeft];
 	self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"UIButtonBarHamburger"] style:UIBarButtonItemStylePlain
 		target:self action:@selector(popupMenuToggle)];
 	self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
