@@ -555,14 +555,14 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, copy) NSString *value;
 @property (nonatomic, strong, nullable) UIColor *valueColor;
-@property (nonatomic, copy, nullable) NSString *copyText;
+@property (nonatomic, copy, nullable) NSString *textToCopy;
 @property (nonatomic, assign) BOOL isActionRow;
 @property (nonatomic, assign) BOOL useMonospaceDigits;
 
 + (instancetype)rowWithTitle:(NSString *)title
                        value:(NSString *)value
                   valueColor:(nullable UIColor *)valueColor
-                    copyText:(nullable NSString *)copyText
+                    textToCopy:(nullable NSString *)textToCopy
                  isActionRow:(BOOL)isActionRow
           useMonospaceDigits:(BOOL)useMonospaceDigits;
 
@@ -573,14 +573,14 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 + (instancetype)rowWithTitle:(NSString *)title
                        value:(NSString *)value
                   valueColor:(nullable UIColor *)valueColor
-                    copyText:(nullable NSString *)copyText
+                    textToCopy:(nullable NSString *)textToCopy
                  isActionRow:(BOOL)isActionRow
           useMonospaceDigits:(BOOL)useMonospaceDigits {
 	LaunchDaemonDetailRow *row = [[LaunchDaemonDetailRow alloc] init];
 	row.title = title;
 	row.value = value;
 	row.valueColor = valueColor;
-	row.copyText = copyText;
+	row.textToCopy = textToCopy;
 	row.isActionRow = isActionRow;
 	row.useMonospaceDigits = useMonospaceDigits;
 	return row;
@@ -664,7 +664,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	self.valueLabel.textColor = row.valueColor ?: ld_label_color();
 
 	self.accessoryType = UITableViewCellAccessoryNone;
-	self.selectionStyle = (row.copyText.length > 0) ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
+	self.selectionStyle = (row.textToCopy.length > 0) ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
 }
 
 @end
@@ -777,7 +777,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"服务标识 (Label)"
 	                                                    value:self.item.label
 	                                               valueColor:nil
-	                                                 copyText:self.item.label
+	                                                 textToCopy:self.item.label
 	                                              isActionRow:NO
 	                                       useMonospaceDigits:NO]];
 
@@ -797,14 +797,14 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"风险级别"
 	                                                    value:riskValue
 	                                               valueColor:riskColor
-	                                                 copyText:riskValue
+	                                                 textToCopy:riskValue
 	                                              isActionRow:NO
 	                                       useMonospaceDigits:NO]];
 	if (self.risk.matchedRule.length > 0) {
 		[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"风险匹配规则"
 		                                                    value:self.risk.matchedRule
 		                                               valueColor:ld_secondary_label_color()
-		                                                 copyText:self.risk.matchedRule
+		                                                 textToCopy:self.risk.matchedRule
 		                                              isActionRow:NO
 		                                       useMonospaceDigits:NO]];
 	}
@@ -814,7 +814,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"当前状态"
 	                                                    value:statusDesc
 	                                               valueColor:ld_color_for_run_state(state)
-	                                                 copyText:statusDesc
+	                                                 textToCopy:statusDesc
 	                                              isActionRow:NO
 	                                       useMonospaceDigits:YES]];
 
@@ -822,26 +822,26 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"CPU"
 		                                                    value:[self.metrics formattedCPUString]
 		                                               valueColor:nil
-		                                                 copyText:[self.metrics formattedCPUString]
+		                                                 textToCopy:[self.metrics formattedCPUString]
 		                                              isActionRow:NO
 		                                       useMonospaceDigits:YES]];
 		[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"中断唤醒"
 		                                                    value:[self.metrics formattedWakeupsString]
 		                                               valueColor:nil
-		                                                 copyText:[self.metrics formattedWakeupsString]
+		                                                 textToCopy:[self.metrics formattedWakeupsString]
 		                                              isActionRow:NO
 		                                       useMonospaceDigits:YES]];
 		[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"物理内存"
 		                                                    value:[self.metrics formattedMemoryString]
 		                                               valueColor:nil
-		                                                 copyText:[self.metrics formattedMemoryString]
+		                                                 textToCopy:[self.metrics formattedMemoryString]
 		                                              isActionRow:NO
 		                                       useMonospaceDigits:YES]];
 		if (self.metrics.resolvedExecutablePath.length > 0) {
 			[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"实际进程路径"
 			                                                    value:self.metrics.resolvedExecutablePath
 			                                               valueColor:nil
-			                                                 copyText:self.metrics.resolvedExecutablePath
+			                                                 textToCopy:self.metrics.resolvedExecutablePath
 			                                              isActionRow:NO
 			                                       useMonospaceDigits:NO]];
 		}
@@ -851,7 +851,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[statusRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"查看进程详情"
 		                                                    value:[NSString stringWithFormat:@"PID %d", (int)self.activePID]
 		                                               valueColor:nil
-		                                                 copyText:nil
+		                                                 textToCopy:nil
 		                                              isActionRow:YES
 		                                       useMonospaceDigits:YES]];
 	}
@@ -863,58 +863,58 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"解析错误"
 		                                                  value:parseErr
 		                                             valueColor:ld_red_color()
-		                                               copyText:parseErr
+		                                               textToCopy:parseErr
 		                                            isActionRow:NO
 		                                     useMonospaceDigits:NO]];
 	}
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"配置文件名"
 	                                                  value:self.item.fileName
 	                                             valueColor:nil
-	                                               copyText:self.item.fileName
+	                                               textToCopy:self.item.fileName
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"Plist 完整路径"
 	                                                  value:self.item.plistPath
 	                                             valueColor:nil
-	                                               copyText:self.item.plistPath
+	                                               textToCopy:self.item.plistPath
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"可执行路径"
 	                                                  value:(self.item.executablePath.length > 0 ? self.item.executablePath : @"无")
 	                                             valueColor:(self.item.executablePath.length > 0 ? nil : ld_secondary_label_color())
-	                                               copyText:(self.item.executablePath.length > 0 ? self.item.executablePath : nil)
+	                                               textToCopy:(self.item.executablePath.length > 0 ? self.item.executablePath : nil)
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"完整命令行"
 	                                                  value:(self.item.commandLineDisplay.length > 0 ? self.item.commandLineDisplay : @"无")
 	                                             valueColor:(self.item.commandLineDisplay.length > 0 ? nil : ld_secondary_label_color())
-	                                               copyText:(self.item.commandLineDisplay.length > 0 ? self.item.commandLineDisplay : nil)
+	                                               textToCopy:(self.item.commandLineDisplay.length > 0 ? self.item.commandLineDisplay : nil)
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"运行用户 (UserName)"
 	                                                  value:(self.item.userName.length > 0 ? self.item.userName : @"默认 (root)")
 	                                             valueColor:nil
-	                                               copyText:self.item.userName
+	                                               textToCopy:self.item.userName
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"运行组 (GroupName)"
 	                                                  value:(self.item.groupName.length > 0 ? self.item.groupName : @"默认")
 	                                             valueColor:nil
-	                                               copyText:self.item.groupName
+	                                               textToCopy:self.item.groupName
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	NSString *runAtLoadText = self.item.hasRunAtLoad ? (self.item.runAtLoad ? @"是" : @"否") : @"未设置（默认否）";
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"开机加载 (RunAtLoad)"
 	                                                  value:runAtLoadText
 	                                             valueColor:nil
-	                                               copyText:nil
+	                                               textToCopy:nil
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	NSString *keepAliveText = self.item.keepAliveSummary.length > 0 ? self.item.keepAliveSummary : @"否";
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"自动保活 (KeepAlive)"
 	                                                  value:keepAliveText
 	                                             valueColor:nil
-	                                               copyText:nil
+	                                               textToCopy:nil
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	NSString *disabledKeyText = self.item.hasPlistDisabledKey
@@ -923,14 +923,14 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"配置内 Disabled 键"
 	                                                  value:disabledKeyText
 	                                             valueColor:ld_secondary_label_color()
-	                                               copyText:nil
+	                                               textToCopy:nil
 	                                            isActionRow:NO
 	                                     useMonospaceDigits:NO]];
 	if (self.item.workingDirectory.length > 0) {
 		[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"工作目录 (WorkingDirectory)"
 		                                                  value:self.item.workingDirectory
 		                                             valueColor:nil
-		                                               copyText:self.item.workingDirectory
+		                                               textToCopy:self.item.workingDirectory
 		                                            isActionRow:NO
 		                                     useMonospaceDigits:NO]];
 	}
@@ -938,7 +938,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"标准输出 (StandardOutPath)"
 		                                                  value:self.item.standardOutPath
 		                                             valueColor:nil
-		                                               copyText:self.item.standardOutPath
+		                                               textToCopy:self.item.standardOutPath
 		                                            isActionRow:NO
 		                                     useMonospaceDigits:NO]];
 	}
@@ -946,7 +946,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[metaRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"标准错误 (StandardErrorPath)"
 		                                                  value:self.item.standardErrorPath
 		                                             valueColor:nil
-		                                               copyText:self.item.standardErrorPath
+		                                               textToCopy:self.item.standardErrorPath
 		                                            isActionRow:NO
 		                                     useMonospaceDigits:NO]];
 	}
@@ -958,7 +958,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[plistRows addObject:[LaunchDaemonDetailRow rowWithTitle:@"无可读键值"
 		                                                   value:@"配置文件为空或解析失败"
 		                                              valueColor:ld_secondary_label_color()
-		                                                copyText:nil
+		                                                textToCopy:nil
 		                                             isActionRow:NO
 		                                      useMonospaceDigits:NO]];
 	} else {
@@ -968,7 +968,7 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 			[plistRows addObject:[LaunchDaemonDetailRow rowWithTitle:key
 			                                                   value:formattedVal
 			                                              valueColor:nil
-			                                                copyText:formattedVal
+			                                                textToCopy:formattedVal
 			                                             isActionRow:NO
 			                                      useMonospaceDigits:NO]];
 		}
@@ -1118,8 +1118,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		[self inspectActiveProcess];
 		return;
 	}
-	if (row.copyText.length > 0) {
-		[UIPasteboard generalPasteboard].string = row.copyText;
+	if (row.textToCopy.length > 0) {
+		[UIPasteboard generalPasteboard].string = row.textToCopy;
 		[self showCopiedToastForTitle:row.title];
 	}
 }
