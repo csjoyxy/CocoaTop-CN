@@ -1,5 +1,7 @@
 #import "LaunchDaemonsViewController.h"
 
+#import <CoreFoundation/CoreFoundation.h>
+
 #import "Compat.h"
 #import "JBRootLocator.h"
 #import "LaunchDaemonItem.h"
@@ -763,7 +765,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[self.fallbackMetricsCollector cancelPendingAndReset];
 }
 
-- (void)detailApplicationDidEnterBackground:(__unused NSNotification *)notification {
+- (void)detailApplicationDidEnterBackground:(NSNotification *)notification {
+	(void)notification;
 	self.isInspectingProcess = NO;
 	[self.fallbackMetricsCollector cancelPendingAndReset];
 }
@@ -1009,11 +1012,13 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 
 	[UIView animateWithDuration:0.18 animations:^{
 		toast.alpha = 1.0;
-	} completion:^(__unused BOOL finished) {
+	} completion:^(BOOL finished) {
+		(void)finished;
 		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
 			[UIView animateWithDuration:0.25 animations:^{
 				toast.alpha = 0.0;
-			} completion:^(__unused BOOL done) {
+			} completion:^(BOOL done) {
+				(void)done;
 				[toast removeFromSuperview];
 			}];
 		});
@@ -1049,7 +1054,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[self.fallbackMetricsCollector collectMetricsForItems:@[self.item]
 	                                        stateSnapshot:self.stateSnapshot
 	                                           jbRootPath:self.jbRootPath
-	                                           completion:^(__unused LaunchDaemonMetricsSampleResult *result) {
+	                                           completion:^(LaunchDaemonMetricsSampleResult *result) {
+		(void)result;
 		LaunchDaemonDetailViewController *strongSelf = weakSelf;
 		if (!strongSelf) {
 			return;
@@ -1422,7 +1428,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	__weak typeof(self) weakSelf = self;
 	self.refreshTimer = [NSTimer scheduledTimerWithTimeInterval:self.configuredRefreshInterval
 	                                                    repeats:YES
-	                                                      block:^(__unused NSTimer * _Nonnull timer) {
+	                                                      block:^(NSTimer * _Nonnull timer) {
+		(void)timer;
 		LaunchDaemonsViewController *strongSelf = weakSelf;
 		if (!strongSelf) {
 			return;
@@ -1438,7 +1445,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	}
 }
 
-- (void)applicationDidEnterBackground:(__unused NSNotification *)notification {
+- (void)applicationDidEnterBackground:(NSNotification *)notification {
+	(void)notification;
 	self.isAppInBackground = YES;
 	[self stopRefreshTimer];
 	[self.metricsCollector cancelPendingAndReset];
@@ -1447,7 +1455,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	self.isStateRefreshInFlight = NO;
 }
 
-- (void)applicationWillEnterForeground:(__unused NSNotification *)notification {
+- (void)applicationWillEnterForeground:(NSNotification *)notification {
+	(void)notification;
 	self.isAppInBackground = NO;
 	if (!self.isPageVisible) {
 		return;
@@ -1484,11 +1493,13 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 
 #pragma mark - User Actions
 
-- (void)manualRefreshTapped:(__unused UIBarButtonItem *)sender {
+- (void)manualRefreshTapped:(UIBarButtonItem *)sender {
+	(void)sender;
 	[self performFullRefreshShowErrorAlert:YES];
 }
 
-- (void)pullToRefreshTriggered:(__unused UIRefreshControl *)sender {
+- (void)pullToRefreshTriggered:(UIRefreshControl *)sender {
+	(void)sender;
 	[self performFullRefreshShowErrorAlert:YES];
 }
 
@@ -1497,7 +1508,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	[self applyFiltersAndReload];
 }
 
-- (void)errorBannerTapped:(__unused UITapGestureRecognizer *)gesture {
+- (void)errorBannerTapped:(UITapGestureRecognizer *)gesture {
+	(void)gesture;
 	NSString *rawDetail = self.bannerRawErrorDetail.length > 0 ? self.bannerRawErrorDetail : self.bannerErrorMessage;
 	if (rawDetail.length == 0) {
 		return;
@@ -1852,7 +1864,8 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 		__weak typeof(self) weakSelf = self;
 		[alert addAction:[UIAlertAction actionWithTitle:confirmTitle
 		                                          style:confirmStyle
-		                                        handler:^(__unused UIAlertAction * _Nonnull action) {
+		                                        handler:^(UIAlertAction * _Nonnull action) {
+			(void)action;
 			LaunchDaemonsViewController *strongSelf = weakSelf;
 			if (!strongSelf) {
 				return;
@@ -1924,14 +1937,16 @@ typedef void (^LaunchDaemonCellToggleBlock)(NSString *label, BOOL targetEnabled,
 	                                                        preferredStyle:UIAlertControllerStyleAlert];
 	[alert addAction:[UIAlertAction actionWithTitle:@"复制错误信息"
 	                                          style:UIAlertActionStyleDefault
-	                                        handler:^(__unused UIAlertAction * _Nonnull action) {
+	                                        handler:^(UIAlertAction * _Nonnull action) {
+		(void)action;
 		[UIPasteboard generalPasteboard].string = safeMessage;
 	}]];
 	if (offerRetry) {
 		__weak typeof(self) weakSelf = self;
 		[alert addAction:[UIAlertAction actionWithTitle:@"重试刷新"
 		                                          style:UIAlertActionStyleDefault
-		                                        handler:^(__unused UIAlertAction * _Nonnull action) {
+		                                        handler:^(UIAlertAction * _Nonnull action) {
+			(void)action;
 			LaunchDaemonsViewController *strongSelf = weakSelf;
 			if (!strongSelf) {
 				return;
